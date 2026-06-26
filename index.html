@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Serverside</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.39.0/min/vs/loader.js"></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">D</div>
+        <div>
+          <div class="brand-title">Divine</div>
+          <div class="brand-subtitle">Serverside</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-target="purchase">Purchase</button>
+        <button class="nav-item" data-target="whitelist">Whitelist</button>
+        <button class="nav-item" data-target="executor">Executor</button>
+        <button class="nav-item" data-target="help">Help</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-block">
+          <span>Status</span>
+          <strong id="sidebarStatus">Key required</strong>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-area">
+      <header class="topbar">
+        <div>
+          <p class="page-label">Web executor portal</p>
+          <h1>Divine Serverside</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="refreshKeyButton" class="btn-solid">Refresh</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="purchase" class="panel active-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-chip">Purchase</span>
+              <h2>Lifetime access key</h2>
+              <p>Regular key price: <strong>$5</strong>. This is a static purchase simulation for now.</p>
+            </div>
+            <div class="price-badge">$5</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card purchase-card">
+              <h3>Buy a key</h3>
+              <p>Generate a new key immediately and redeem it to unlock the whitelist and executor.</p>
+              <button id="purchaseButton" class="btn-primary btn-lg">Purchase key</button>
+            </div>
+            <div class="card redeem-card">
+              <h3>Redeem existing key</h3>
+              <p>Paste the key below to activate your account forever.</p>
+              <input id="redeemInput" type="text" placeholder="DIVINE-TEST-0001" />
+              <button id="redeemButton" class="btn-secondary btn-lg">Redeem key</button>
+            </div>
+          </div>
+
+          <div class="card info-card">
+            <div class="card-section">
+              <span>Generated key</span>
+              <strong id="generatedKey">None</strong>
+            </div>
+            <div class="card-section">
+              <span>Purchase status</span>
+              <strong id="purchaseStatus">Buy or redeem a key to continue.</strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="whitelist" class="panel hidden-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-chip">Whitelist</span>
+              <h2>Validate your Roblox username</h2>
+              <p>Only redeemed key holders can access this page and the executor.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Roblox username</label>
+            <input id="usernameInput" type="text" placeholder="your_roblox_username" />
+          </div>
+          <div class="button-row">
+            <button id="checkButton" class="btn-primary">Check whitelist</button>
+          </div>
+
+          <div class="status-block status-panel">
+            <strong id="statusMessage">Redeem a key to access the whitelist.</strong>
+          </div>
+        </section>
+
+        <section id="executor" class="panel hidden-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-chip">Executor</span>
+              <h2>Web script editor</h2>
+              <p>Write Lua in a VS Code-style editor and queue it for Roblox execution.</p>
+            </div>
+            <div class="executor-meta">
+              <div>
+                <span>Active user</span>
+                <strong id="executorUsername">None</strong>
+              </div>
+              <div>
+                <span>API host</span>
+                <strong id="executorApiHost">loading...</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-toolbar">
+            <div class="tab-list">
+              <div class="tab active">main.lua</div>
+            </div>
+            <button id="executeButton" class="btn-primary">Queue script</button>
+          </div>
+
+          <div class="editor-shell">
+            <div id="editorContainer" class="editor-container"></div>
+          </div>
+
+          <div class="editor-footer">
+            <button id="clearButton" class="btn-secondary">Clear script</button>
+            <strong id="executorMessage">Your script will be sent to Roblox if this username is permitted.</strong>
+          </div>
+        </section>
+
+        <section id="help" class="panel hidden-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-chip">Help</span>
+              <h2>How to use Divine Serverside</h2>
+              <p>Redeem a lifetime key, check your whitelist, and queue Lua scripts for Roblox execution.</p>
+            </div>
+          </div>
+
+          <div class="help-grid">
+            <article>
+              <h3>Step 1</h3>
+              <p>Purchase or redeem a key on the Purchase page.</p>
+            </article>
+            <article>
+              <h3>Step 2</h3>
+              <p>Use the Whitelist page to verify your Roblox username.</p>
+            </article>
+            <article>
+              <h3>Step 3</h3>
+              <p>Use the Executor to send scripts to the Roblox queue.</p>
+            </article>
+            <article>
+              <h3>Test key</h3>
+              <p>Use the pre-made test key <code>DIVINE-TEST-0001</code> to verify the system instantly.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

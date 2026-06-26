@@ -1,0 +1,16 @@
+{
+  "name": "tragic-discord-bot",
+  "version": "1.0.0",
+  "description": "TragicAPI web service and Discord bot repository.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node ./server.js",
+    "bot": "node ./discord_bot.js",
+    "setup": "node ./setup_bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.26.4",
+    "dotenv": "^16.6.1",
+    "undici": "^5.29.0"
+  }
+}
